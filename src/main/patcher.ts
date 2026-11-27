@@ -44,6 +44,8 @@ app.setAppPath(asarPath);
 if (!IS_VANILLA) {
     const settings = RendererSettings.store;
 
+    require("./dpiscord");
+
     patchTrayMenu();
 
     // Repatch after host updates on Windows and Linux

@@ -53,7 +53,8 @@ async function calculateGitChanges() {
     const existsOnOrigin = (await git("ls-remote", "origin", branch)).stdout.length > 0;
     if (!existsOnOrigin) return [];
 
-    const res = await git("log", `HEAD...origin/${branch}`, "--pretty=format:%an/%h/%s");
+    // Dpiscord: two dots, so our local commits on top of upstream don't count as "updates"
+    const res = await git("log", `HEAD..origin/${branch}`, "--pretty=format:%an/%h/%s");
 
     const commits = res.stdout.trim();
     return commits ? commits.split("\n").map(line => {
@@ -66,8 +67,11 @@ async function calculateGitChanges() {
 }
 
 async function pull() {
-    const res = await git("pull");
-    return res.stdout.includes("Fast-forward");
+    // Dpiscord: rebase our commits on top of upstream instead of fast-forward only
+    const before = (await git("rev-parse", "HEAD")).stdout.trim();
+    await git("pull", "--rebase", "--autostash");
+    const after = (await git("rev-parse", "HEAD")).stdout.trim();
+    return before !== after;
 }
 
 async function build() {

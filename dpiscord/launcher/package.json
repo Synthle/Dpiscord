@@ -1,0 +1,16 @@
+{
+    "name": "dpiscord-launcher",
+    "version": "1.0.0",
+    "private": true,
+    "description": "All-in-one Discord + Vencord + userspace DPI bypass launcher",
+    "license": "GPL-3.0-or-later",
+    "scripts": {
+        "build": "node build.mjs",
+        "dev": "node build.mjs --no-exe && node dist/launcher.cjs"
+    },
+    "devDependencies": {
+        "esbuild": "0.25.12",
+        "postject": "1.0.0-alpha.6",
+        "rcedit": "^4.0.1"
+    }
+}
