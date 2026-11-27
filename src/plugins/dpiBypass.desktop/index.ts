@@ -10,6 +10,7 @@
 
 import { ApplicationCommandInputType, sendBotMessage } from "@api/Commands";
 import { definePluginSettings } from "@api/Settings";
+import { Devs } from "@utils/constants";
 import definePlugin, { OptionType, PluginNative } from "@utils/types";
 import { showToast } from "@webpack/common";
 
@@ -66,7 +67,7 @@ export default definePlugin({
     name: "DpiBypass",
     description: "Dpiscord: bypasses DPI blocking of Discord (TLS ClientHello splitting + DNS-over-HTTPS). Only Discord's own domains are touched.",
     tags: ["Utility"],
-    authors: [{ name: "Dpiscord", id: 0n }],
+    authors: [Devs.Dpiscord],
     enabledByDefault: true,
     settings,
 
